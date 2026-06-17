@@ -1,0 +1,29 @@
+Enterimport requests
+
+# الشفرات والمعاملات المستخرجة من تطبيق Reqable
+LIKE_API_URL = "http://img.like.video/eu_live/9uz/1wCru100m2EfDMg0vIP5u_4.jpg"
+HEADERS = {
+    "User-Agent": "okhttp/4.1.10.0",
+    "Accept-Encoding": "gzip",
+    "Connection": "keep-alive"
+}
+PARAMS = {
+    "picOwner": "NDUyNTQ2MDY3",
+    "type": "20"
+}
+
+def get_likee_live_data():
+    try:
+        # إرسال الطلب بنفس طريقة الهاتف تماماً
+        response = requests.get(LIKE_API_URL, headers=HEADERS, params=PARAMS, timeout=10)
+        
+        if response.status_code == 200:
+            print("[+] تم الاتصال بنجاح وسحب حزمة البيانات!")
+        else:
+            print(f"[-] فشل الاتصال. رمز الاستجابة: {response.status_code}")
+            
+    except Exception as e:
+        print(f"[-] حدث خطأ أثناء تشغيل السكربت: {e}")
+
+if __name__ == "__main__":
+    get_likee_live_data()
